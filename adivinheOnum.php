@@ -5,13 +5,14 @@ print("\n--------ADIVINHE O NUMERO--------\n\nEscolha um valor minimo e maximo q
 $CHANCES = 3;
 $TRY = 1;
 $ADV = 1000001;
+
 $MIN = readline("\nInforme o valor minimo do numero: ");
 $MAX = readline("\nInforme o valor maximo do numero: ");
 
 
-  while($MIN <= -1000000 || $MAX >= 1000000 || $MIN > $MAX){
-$MIN = readline("\nInforme o valor minimo dentro das restriçoes: ");
-$MAX = readline("\nInforme o valor maximo dentro das restriçoes: ");
+while($MIN <= -1000000 || $MAX >= 1000000 || $MIN > $MAX){
+  $MIN = readline("\nInforme o valor minimo dentro das restriçoes: ");
+  $MAX = readline("\nInforme o valor maximo dentro das restriçoes: ");
   }
 
 $NUM = mt_rand($MIN,$MAX);
@@ -25,11 +26,13 @@ if($CHANCES == 0){
 }
     if($CHANCES == 1){
         $ADV = readline("Ultima chance, tente adivinhar o numero entre $MIN e $MAX: ");
-      }else{
-    $ADV = readline("Voce tem $CHANCES chances, tente adivinhar o numero entre $MIN e $MAX: ");
+    }else{
+        $ADV = readline("Voce tem $CHANCES chances, tente adivinhar o numero entre $MIN e $MAX: ");
     }
-  while($ADV > $MAX || $ADV < $MIN){
+  
+while($ADV > $MAX || $ADV < $MIN){
     print("\nValor informado incorreto\n");
+  
     if($CHANCES == 1){
       $ADV = readline("Ultima chance, tente adivinhar o numero entre $MIN e $MAX: ");
     }else{
